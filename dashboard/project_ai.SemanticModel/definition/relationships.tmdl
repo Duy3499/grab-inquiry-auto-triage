@@ -1,0 +1,61 @@
+relationship 2e11573c-0b08-f579-823b-1cd5b16d881b
+	fromColumn: fact_ai_predictions.received_date
+	toColumn: dim_date.full_date
+
+relationship c99ee50e-7bcb-b2d0-8039-af134d633937
+	fromColumn: fact_dq_audit.received_date
+	toColumn: dim_date.full_date
+
+relationship 7978bdea-c9f5-44bf-bec5-188042978e43
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_tickets.received_at
+	toColumn: LocalDateTable_0a5dd737-bfd3-4961-baf8-4ce95babeca9.Date
+
+relationship 2eb7c702-99f7-4198-a1eb-297812eb4290
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_tickets.first_response_at
+	toColumn: LocalDateTable_2141ee48-0d81-446d-a291-caa5604d756c.Date
+
+relationship 080a5a14-308b-4792-81eb-d702cee2d091
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_tickets.resolved_at
+	toColumn: LocalDateTable_54dedd57-277d-4d89-b18d-04b704d1fd24.Date
+
+relationship c4459b87-f062-7be2-e2e5-ae995cba1d07
+	fromColumn: fact_tickets.received_date
+	toColumn: dim_date.full_date
+
+relationship f695967a-8bdc-8c75-75a8-342ffa144f87
+	fromColumn: fact_tickets.queue_id
+	toColumn: dim_queue.queue_id
+
+relationship 1276f1f0-57df-5c6c-6a06-84f0dd0e38bd
+	isActive: false
+	fromColumn: fact_tickets.initial_queue_id
+	toColumn: dim_queue.queue_id
+
+relationship 0bac6e43-c19d-c66c-3ba1-54047c55ebbc
+	fromColumn: fact_ai_predictions.actual_queue_id
+	toColumn: dim_queue.queue_id
+
+relationship 42c9037c-a19c-dd62-7bd4-0f3ed0c28e25
+	isActive: false
+	fromColumn: fact_ai_predictions.predicted_queue_id
+	toColumn: dim_queue.queue_id
+
+relationship 5795e1da-25e2-f8e3-9090-ddb3df4cc502
+	fromColumn: fact_tickets.priority_code
+	toColumn: dim_priority.priority_code
+
+relationship 8371f0e4-da30-067c-7b04-d182eebf47ca
+	fromColumn: fact_tickets.assigned_pic_id
+	toColumn: dim_pic.pic_id
+
+relationship 25ae4592-997b-649e-19eb-01c44ea0fcc4
+	fromColumn: fact_ai_predictions.ai_assigned_pic_id
+	toColumn: dim_pic.pic_id
+
+relationship cd64d9cc-8ea5-4262-397e-560d239ec834
+	fromColumn: bridge_ticket_tags.ticket_id
+	toColumn: fact_tickets.ticket_id
+

@@ -1,0 +1,501 @@
+table _Measures
+	lineageTag: 55729028-101b-4933-b855-9077c2ad34bb
+
+	measure 'Total Tickets' =
+			
+			COUNTROWS ( fact_tickets )
+		formatString: #,##0
+		displayFolder: 01_Ops_SLA
+		lineageTag: 76bf8b47-f6d7-4360-a799-4e56c58e1104
+
+		changedProperty = IsHidden
+
+	measure 'Avg Daily Tickets' =
+			
+			AVERAGEX ( VALUES ( dim_date[full_date] ), [Total Tickets] )
+		formatString: #,##0.0
+		displayFolder: 01_Ops_SLA
+		lineageTag: 556bfebe-3432-4237-b234-97cd6a03a09a
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Median FRT (mins)' =
+			
+			MEDIAN ( fact_tickets[frt_mins] )
+		formatString: #,##0.0
+		displayFolder: 01_Ops_SLA
+		lineageTag: 0948b08e-1227-47eb-bd22-16dd7ae40588
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Median Resolution (mins)' =
+			
+			MEDIAN ( fact_tickets[resolution_mins] )
+		formatString: #,##0.0
+		displayFolder: 01_Ops_SLA
+		lineageTag: 108a5795-1006-4165-bea4-4f7aa6d5d91f
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'FRT SLA Met %' =
+			
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( fact_tickets ), fact_tickets[is_frt_sla_met] = TRUE () ),
+			    [Total Tickets],
+			    0
+			)
+		formatString: 0.00%
+		displayFolder: 01_Ops_SLA
+		lineageTag: 22072644-6217-4051-95f0-0b6365bdfa10
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Resolution SLA Met %' =
+			
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( fact_tickets ), fact_tickets[is_resolution_sla_met] = TRUE () ),
+			    [Total Tickets],
+			    0
+			)
+		formatString: 0.00%
+		displayFolder: 01_Ops_SLA
+		lineageTag: c0fda3b8-0de1-44e4-98cc-9d71f305d006
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Misroute Rate %' =
+			
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( fact_tickets ), fact_tickets[is_misrouted] = TRUE () ),
+			    [Total Tickets],
+			    0
+			)
+		formatString: 0.00%
+		displayFolder: 01_Ops_SLA
+		lineageTag: 35400b65-9070-471f-9e27-c19f4f51ac64
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg CSAT' =
+			
+			AVERAGE ( fact_tickets[csat_score] )
+		formatString: 0.00
+		displayFolder: 01_Ops_SLA
+		lineageTag: cbfcd6a2-2216-42d5-9915-7bbcad6c7b7b
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CSAT Response %' =
+			
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( fact_tickets ), fact_tickets[has_csat_response] = TRUE () ),
+			    [Total Tickets],
+			    0
+			)
+		formatString: 0.0%
+		displayFolder: 01_Ops_SLA
+		lineageTag: 78eff0c3-2bc1-45c5-be78-26c9b4ce3ed0
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tickets by Tag' =
+			
+			CALCULATE (
+			    [Total Tickets],
+			    CROSSFILTER ( fact_tickets[ticket_id], bridge_ticket_tags[ticket_id], Both )
+			)
+		formatString: #,##0
+		displayFolder: 01_Ops_SLA
+		lineageTag: 6cfeab3d-c0cd-468e-9678-3794a1eb72dd
+
+		changedProperty = IsHidden
+
+	measure 'Holdout Tickets' =
+			
+			COUNTROWS ( fact_ai_predictions )
+		formatString: #,##0
+		displayFolder: 02_AI_Impact
+		lineageTag: c27737f9-9c6a-4c87-9175-c5a683e2c083
+
+	measure 'AI Auto-Routed Tickets' =
+			
+			CALCULATE (
+			    COUNTROWS ( fact_ai_predictions ),
+			    fact_ai_predictions[routing_status] = "AUTO_ROUTED"
+			)
+		formatString: #,##0
+		displayFolder: 02_AI_Impact
+		lineageTag: 731a0372-115b-44dc-8edf-af2a8fdd4fda
+
+	measure 'AI Fallback Tickets' =
+			
+			CALCULATE (
+			    COUNTROWS ( fact_ai_predictions ),
+			    fact_ai_predictions[routing_status] = "MANUAL_FALLBACK"
+			)
+		formatString: #,##0
+		displayFolder: 02_AI_Impact
+		lineageTag: ffdb637e-ce75-4021-9d26-335b0b0fffa4
+
+	measure 'Auto-Routing Rate %' =
+			
+			DIVIDE ( [AI Auto-Routed Tickets], [Holdout Tickets], 0 )
+		formatString: 0.00%
+		displayFolder: 02_AI_Impact
+		lineageTag: ae8ba3d6-3ee8-4616-a1e0-4785ef15d02a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Fallback Rate %' =
+			
+			DIVIDE ( [AI Fallback Tickets], [Holdout Tickets], 0 )
+		formatString: 0.00%
+		displayFolder: 02_AI_Impact
+		lineageTag: db99a336-254a-40df-9591-442eafb61c0b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Auto-Routed Precision %' =
+			
+			DIVIDE (
+			    CALCULATE (
+			        COUNTROWS ( fact_ai_predictions ),
+			        fact_ai_predictions[routing_status] = "AUTO_ROUTED",
+			        fact_ai_predictions[is_queue_pred_correct] = TRUE ()
+			    ),
+			    [AI Auto-Routed Tickets],
+			    0
+			)
+		formatString: 0.00%
+		displayFolder: 02_AI_Impact
+		lineageTag: 18871d35-64e8-49a2-a9a7-c492dbdde9c0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Model Overall Accuracy %' =
+			
+			DIVIDE (
+			    CALCULATE (
+			        COUNTROWS ( fact_ai_predictions ),
+			        fact_ai_predictions[is_queue_pred_correct] = TRUE ()
+			    ),
+			    [Holdout Tickets],
+			    0
+			)
+		formatString: 0.00%
+		displayFolder: 02_AI_Impact
+		lineageTag: fb29f660-7d8e-45e1-bc7c-8fb2876d62ec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Top-2 Queue Accuracy %' =
+			
+			VAR Top2Hits =
+			    SUMX (
+			        fact_ai_predictions,
+			        IF (
+			            fact_ai_predictions[is_queue_pred_correct] = TRUE ()
+			                || fact_ai_predictions[second_best_queue_name] = RELATED ( dim_queue[queue_name] ),
+			            1,
+			            0
+			        )
+			    )
+			RETURN
+			    DIVIDE ( Top2Hits, [Holdout Tickets], 0 )
+		formatString: 0.00%
+		displayFolder: 02_AI_Impact
+		lineageTag: 99af4404-ae09-4d88-a10a-ee05771acbaa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P0 Escalations Flagged' =
+			
+			CALCULATE (
+			    COUNTROWS ( fact_ai_predictions ),
+			    fact_ai_predictions[is_p0_escalation] = TRUE ()
+			)
+		formatString: #,##0
+		displayFolder: 02_AI_Impact
+		lineageTag: 2beb4930-047d-46ef-a7ad-f2c602ad716b
+
+	measure 'Baseline Median FRT (Holdout)' =
+			
+			CALCULATE (
+			    [Median FRT (mins)],
+			    TREATAS ( VALUES ( fact_ai_predictions[ticket_id] ), fact_tickets[ticket_id] )
+			)
+		formatString: #,##0.0
+		displayFolder: 02_AI_Impact
+		lineageTag: 2dea0490-478b-44f7-bff3-9144324f1168
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'AI Median FRT (mins)' =
+			
+			MEDIAN ( fact_ai_predictions[ai_frt_mins] )
+		formatString: #,##0.0
+		displayFolder: 02_AI_Impact
+		lineageTag: 8fa55b63-1405-4b94-b9b9-ab4873ebdef6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'FRT Reduction %' =
+			
+			DIVIDE (
+			    [Baseline Median FRT (Holdout)] - [AI Median FRT (mins)],
+			    [Baseline Median FRT (Holdout)],
+			    0
+			)
+		formatString: 0.00%
+		displayFolder: 02_AI_Impact
+		lineageTag: ad72a2e3-b0c8-4350-a7fd-1c72fcb6abf2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Baseline FRT SLA % (Holdout)' =
+			
+			CALCULATE (
+			    [FRT SLA Met %],
+			    TREATAS ( VALUES ( fact_ai_predictions[ticket_id] ), fact_tickets[ticket_id] )
+			)
+		formatString: 0.00%
+		displayFolder: 02_AI_Impact
+		lineageTag: 2b23bcaa-0c75-470e-847c-e57d40fca684
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'AI FRT SLA %' =
+			
+			DIVIDE (
+			    CALCULATE (
+			        COUNTROWS ( fact_ai_predictions ),
+			        fact_ai_predictions[ai_is_frt_sla_met] = TRUE ()
+			    ),
+			    [Holdout Tickets],
+			    0
+			)
+		formatString: 0.00%
+		displayFolder: 02_AI_Impact
+		lineageTag: ab47530e-4c79-47ed-bf11-e5f620b0465a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Baseline Misroute % (Holdout)' =
+			
+			CALCULATE (
+			    [Misroute Rate %],
+			    TREATAS ( VALUES ( fact_ai_predictions[ticket_id] ), fact_tickets[ticket_id] )
+			)
+		formatString: 0.00%
+		displayFolder: 02_AI_Impact
+		lineageTag: 2a7adefd-7137-441b-9360-9de79d9e5daf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'AI Misroute %' =
+			
+			DIVIDE (
+			    CALCULATE (
+			        COUNTROWS ( fact_ai_predictions ),
+			        fact_ai_predictions[ai_is_misrouted] = TRUE ()
+			    ),
+			    [Holdout Tickets],
+			    0
+			)
+		formatString: 0.00%
+		displayFolder: 02_AI_Impact
+		lineageTag: b3bdbfa7-37cb-4cb5-8d4f-716df3d8e675
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Baseline Avg CSAT (Holdout)' =
+			
+			CALCULATE (
+			    [Avg CSAT],
+			    TREATAS ( VALUES ( fact_ai_predictions[ticket_id] ), fact_tickets[ticket_id] )
+			)
+		formatString: 0.00
+		displayFolder: 02_AI_Impact
+		lineageTag: a0f28578-ba60-4813-b36b-c67d9588bb2a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'AI Projected Avg CSAT' =
+			
+			AVERAGE ( fact_ai_predictions[ai_projected_csat] )
+		formatString: 0.00
+		displayFolder: 02_AI_Impact
+		lineageTag: dddc8a81-3b28-4aa5-a26a-a2c7e4189343
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Intra-Queue Workload CV (Manual)' =
+			
+			AVERAGEX (
+			    VALUES ( dim_queue[queue_id] ),
+			    VAR CurrentQueue = dim_queue[queue_id]
+			    VAR PicLoads =
+			        ADDCOLUMNS (
+			            FILTER ( ALL ( dim_pic ), dim_pic[queue_id] = CurrentQueue && dim_pic[is_active] = TRUE () ),
+			            "@Load",
+			                CALCULATE (
+			                    COUNTROWS ( fact_tickets ),
+			                    REMOVEFILTERS ( dim_queue ),
+			                    TREATAS ( VALUES ( fact_ai_predictions[ticket_id] ), fact_tickets[ticket_id] )
+			                ) + 0
+			        )
+			    VAR MeanLoad = AVERAGEX ( PicLoads, [@Load] )
+			    VAR StdLoad = STDEVX.S ( PicLoads, [@Load] )
+			    RETURN
+			        IF ( MeanLoad > 0 && COUNTROWS ( PicLoads ) > 1, DIVIDE ( StdLoad, MeanLoad ) )
+			)
+		formatString: 0.00
+		displayFolder: 02_AI_Impact
+		lineageTag: e334446b-f471-498c-9d25-05c508ee7880
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Intra-Queue Workload CV (AI Auto)' =
+			
+			AVERAGEX (
+			    VALUES ( dim_queue[queue_id] ),
+			    VAR CurrentQueue = dim_queue[queue_id]
+			    VAR PicLoads =
+			        ADDCOLUMNS (
+			            FILTER ( ALL ( dim_pic ), dim_pic[queue_id] = CurrentQueue && dim_pic[is_active] = TRUE () ),
+			            "@Load",
+			                CALCULATE (
+			                    COUNTROWS ( fact_ai_predictions ),
+			                    REMOVEFILTERS ( dim_queue ),
+			                    fact_ai_predictions[routing_status] = "AUTO_ROUTED"
+			                ) + 0
+			        )
+			    VAR MeanLoad = AVERAGEX ( PicLoads, [@Load] )
+			    VAR StdLoad = STDEVX.S ( PicLoads, [@Load] )
+			    RETURN
+			        IF ( MeanLoad > 0 && COUNTROWS ( PicLoads ) > 1, DIVIDE ( StdLoad, MeanLoad ) )
+			)
+		formatString: 0.00
+		displayFolder: 02_AI_Impact
+		lineageTag: 2a0860a7-b9c7-4a28-bb77-b9d007010ec2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Bronze Rows' =
+			
+			COUNTROWS ( fact_dq_audit )
+		formatString: #,##0
+		displayFolder: 03_Data_Quality
+		lineageTag: 14b23a05-bf63-46b2-8ab1-ce66eadb1320
+
+	measure 'DQ Pass Rows' =
+			
+			CALCULATE ( COUNTROWS ( fact_dq_audit ), fact_dq_audit[dq_status] = "PASS" )
+		formatString: #,##0
+		displayFolder: 03_Data_Quality
+		lineageTag: ee5fde3e-2018-4863-af7b-a9e36a87c64d
+
+	measure 'DQ Remediated Rows' =
+			
+			CALCULATE ( COUNTROWS ( fact_dq_audit ), fact_dq_audit[dq_status] = "REMEDIATED" )
+		formatString: #,##0
+		displayFolder: 03_Data_Quality
+		lineageTag: 42d1f81b-9516-414b-8f87-d20d5f672e69
+
+	measure 'DQ Quarantined Rows' =
+			
+			CALCULATE ( COUNTROWS ( fact_dq_audit ), fact_dq_audit[dq_status] = "QUARANTINED" )
+		formatString: #,##0
+		displayFolder: 03_Data_Quality
+		lineageTag: 9e28e4fc-3143-4ee5-bbf2-749a9d1f3c64
+
+	measure 'Usable Data Rate %' =
+			
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( fact_dq_audit ), fact_dq_audit[dq_status] <> "QUARANTINED" ),
+			    [Total Bronze Rows],
+			    0
+			)
+		formatString: 0.00%
+		displayFolder: 03_Data_Quality
+		lineageTag: ae07a546-4462-42ff-8977-4385e0d7532a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DQ Uniqueness %' =
+			
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( fact_dq_audit ), fact_dq_audit[dq_is_duplicate] = FALSE () ),
+			    [Total Bronze Rows],
+			    0
+			)
+		formatString: 0.00%
+		displayFolder: 03_Data_Quality
+		lineageTag: 004f920d-d760-4033-a7f6-7e36141dfcd9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DQ Completeness %' =
+			
+			DIVIDE (
+			    CALCULATE (
+			        COUNTROWS ( fact_dq_audit ),
+			        fact_dq_audit[dq_is_missing_queue] = FALSE (),
+			        fact_dq_audit[dq_is_empty_body] = FALSE ()
+			    ),
+			    [Total Bronze Rows],
+			    0
+			)
+		formatString: 0.00%
+		displayFolder: 03_Data_Quality
+		lineageTag: 15371365-4868-4680-8403-ab8196ad41f9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DQ Validity %' =
+			
+			DIVIDE (
+			    CALCULATE (
+			        COUNTROWS ( fact_dq_audit ),
+			        fact_dq_audit[dq_is_timestamp_inverted] = FALSE (),
+			        fact_dq_audit[dq_is_invalid_csat] = FALSE ()
+			    ),
+			    [Total Bronze Rows],
+			    0
+			)
+		formatString: 0.00%
+		displayFolder: 03_Data_Quality
+		lineageTag: 97b37103-3a67-4381-9b77-bc09c743a43d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Nguồn = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Cột 1" = _t]),
+				    #"Đã thay đổi Loại" = Table.TransformColumnTypes(Nguồn,{{"Cột 1", type text}}),
+				    #"Đã xóa Cột" = Table.RemoveColumns(#"Đã thay đổi Loại",{"Cột 1"})
+				in
+				    #"Đã xóa Cột"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

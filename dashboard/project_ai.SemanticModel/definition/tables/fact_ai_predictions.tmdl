@@ -1,0 +1,240 @@
+table fact_ai_predictions
+	lineageTag: 097bce89-11cb-4821-918b-2505000aae3f
+
+	column ticket_id
+		dataType: string
+		lineageTag: 9835333a-dbc0-422e-9b39-061ebb2a36d1
+		summarizeBy: none
+		sourceColumn: ticket_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column received_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 73071892-2c15-40f3-bd1d-ea13ae8baeff
+		summarizeBy: none
+		sourceColumn: received_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column language
+		dataType: string
+		lineageTag: ac96b66c-d35f-416b-a6b3-f3c48af53a6b
+		summarizeBy: none
+		sourceColumn: language
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_queue_id
+		dataType: string
+		lineageTag: a700f4f4-f03d-47c0-aa1b-995fb41cd5a1
+		summarizeBy: none
+		sourceColumn: actual_queue_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicted_queue_id
+		dataType: string
+		lineageTag: b1872ad7-8bb4-41c2-b1a2-210be7d55406
+		summarizeBy: none
+		sourceColumn: predicted_queue_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicted_queue_name
+		dataType: string
+		lineageTag: 2a01fb78-d8df-4c2d-a829-af8336fa853c
+		summarizeBy: none
+		sourceColumn: predicted_queue_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column second_best_queue_name
+		dataType: string
+		lineageTag: b989b0c5-80f7-4a88-8697-9b434096569a
+		summarizeBy: none
+		sourceColumn: second_best_queue_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column queue_confidence
+		dataType: double
+		lineageTag: 34514d69-4a2c-4d62-a2a6-4f708ef7f3ea
+		summarizeBy: sum
+		sourceColumn: queue_confidence
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_queue_pred_correct
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 140985c3-8c60-433d-9310-587b68a969c8
+		summarizeBy: none
+		sourceColumn: is_queue_pred_correct
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicted_priority
+		dataType: string
+		lineageTag: 7115f7b8-f1c8-4853-b1e7-2a2961d2edd3
+		summarizeBy: none
+		sourceColumn: predicted_priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column priority_confidence
+		dataType: double
+		lineageTag: a823bf63-66e9-4988-81bc-0811b15edb4f
+		summarizeBy: sum
+		sourceColumn: priority_confidence
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_p0_escalation
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 34b7177b-a964-47e0-a840-5660a928cc27
+		summarizeBy: none
+		sourceColumn: is_p0_escalation
+
+		annotation SummarizationSetBy = Automatic
+
+	column p0_rule_triggered
+		dataType: string
+		lineageTag: 82a344a0-fef0-4edb-8dfa-a8a0142dc0cf
+		summarizeBy: none
+		sourceColumn: p0_rule_triggered
+
+		annotation SummarizationSetBy = Automatic
+
+	column routing_status
+		dataType: string
+		lineageTag: 7b549f55-6b02-482b-8644-a3c6f4346feb
+		summarizeBy: none
+		sourceColumn: routing_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column routing_reason
+		dataType: string
+		lineageTag: 0f9e108a-18af-4309-84fd-c5a4c41aa604
+		summarizeBy: none
+		sourceColumn: routing_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column ai_assigned_pic_id
+		dataType: string
+		lineageTag: 7788aa66-5bb5-4f53-9bff-65bd11e3f8ae
+		summarizeBy: none
+		sourceColumn: ai_assigned_pic_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column pic_util_before_assign
+		dataType: double
+		lineageTag: f70b7c66-3709-41fc-b0ac-aea3bc26e9d4
+		summarizeBy: sum
+		sourceColumn: pic_util_before_assign
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ai_triage_mins
+		dataType: double
+		lineageTag: d0475d5e-a4b4-4d83-b377-d8baa86f037e
+		summarizeBy: sum
+		sourceColumn: ai_triage_mins
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ai_reassigned_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f708d4d-b713-4f54-90f2-6f97a7ea36b5
+		summarizeBy: sum
+		sourceColumn: ai_reassigned_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column ai_is_misrouted
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: deab7ba9-ce34-4e68-b4bb-ab9f15a0ecdc
+		summarizeBy: none
+		sourceColumn: ai_is_misrouted
+
+		annotation SummarizationSetBy = Automatic
+
+	column ai_frt_mins
+		dataType: double
+		lineageTag: 449e4b87-ed56-4aec-8033-9cfbb8049760
+		summarizeBy: sum
+		sourceColumn: ai_frt_mins
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ai_resolution_mins
+		dataType: double
+		lineageTag: 75809afd-3db0-4210-a212-139f1edf2c43
+		summarizeBy: sum
+		sourceColumn: ai_resolution_mins
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ai_is_frt_sla_met
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bf07cfac-ea56-459a-aa37-086a7bc2d945
+		summarizeBy: none
+		sourceColumn: ai_is_frt_sla_met
+
+		annotation SummarizationSetBy = Automatic
+
+	column ai_is_resolution_sla_met
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f5353cae-4897-43ac-a714-531ca98b804d
+		summarizeBy: none
+		sourceColumn: ai_is_resolution_sla_met
+
+		annotation SummarizationSetBy = Automatic
+
+	column ai_projected_csat
+		dataType: double
+		lineageTag: 6d14fbf3-f88c-4e6d-b325-50235150fc4b
+		summarizeBy: sum
+		sourceColumn: ai_projected_csat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_ai_predictions = m
+		mode: import
+		source =
+				let
+				    Nguồn = PostgreSQL.Database("localhost:5432", "grab_ops"),
+				    gold_fact_ai_predictions = Nguồn{[Schema="gold",Item="fact_ai_predictions"]}[Data],
+				    #"Đã thay đổi Loại" = Table.TransformColumnTypes(gold_fact_ai_predictions,{{"received_date", type date}})
+				in
+				    #"Đã thay đổi Loại"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Điều hướng
+

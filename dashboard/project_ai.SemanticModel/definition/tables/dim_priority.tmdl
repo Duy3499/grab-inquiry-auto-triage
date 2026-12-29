@@ -1,0 +1,58 @@
+table dim_priority
+	lineageTag: 9047fe8c-26f0-427c-bbb5-2f34eb0a085c
+
+	column priority_code
+		dataType: string
+		lineageTag: 0c881df1-a78e-4a69-899b-4b5e18bba92b
+		summarizeBy: none
+		sourceColumn: priority_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column priority_label
+		dataType: string
+		lineageTag: 207f3b6f-e7f0-4750-8ed4-3ebf3d8e2dbe
+		summarizeBy: none
+		sourceColumn: priority_label
+		sortByColumn: priority_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column priority_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 55291a2b-93e5-4a61-93c4-16ccc1e6b962
+		summarizeBy: none
+		sourceColumn: priority_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_frt_target_mins
+		dataType: int64
+		formatString: 0
+		lineageTag: eea85d5a-2105-46ba-80fb-59217e730b4f
+		summarizeBy: none
+		sourceColumn: sla_frt_target_mins
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_resolution_target_mins
+		dataType: int64
+		formatString: 0
+		lineageTag: b11ac843-17c9-40cc-94d7-cd7ce0fa2edc
+		summarizeBy: none
+		sourceColumn: sla_resolution_target_mins
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_priority = m
+		mode: import
+		source =
+				let
+				    Nguồn = PostgreSQL.Database("localhost:5432", "grab_ops"),
+				    gold_dim_priority = Nguồn{[Schema="gold",Item="dim_priority"]}[Data]
+				in
+				    gold_dim_priority
+
+	annotation PBI_ResultType = Table
+

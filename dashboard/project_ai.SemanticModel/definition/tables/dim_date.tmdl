@@ -1,0 +1,107 @@
+table dim_date
+	lineageTag: 43022be2-42ab-40a7-af24-57c5bcac36bc
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4996c451-cc3a-473d-9955-28456ee5db9d
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: e40db883-38b6-449f-b8ac-b594b32319b6
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 02ef0070-36cb-4465-b334-5719d2a800c9
+		summarizeBy: none
+		sourceColumn: year_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_num
+		dataType: int64
+		formatString: 0
+		lineageTag: c1600901-aaed-4a63-b796-a29ad778c6fe
+		summarizeBy: none
+		sourceColumn: quarter_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 617bce12-1dc0-423e-a45e-4aea434d9713
+		summarizeBy: none
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: 1c2e204a-43f4-4de4-8b59-833e9aba9915
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 48e87848-afd4-45d8-b72c-3cdf117bf4ad
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 36f0b95d-5b35-43b9-96cd-c9138115bc07
+		summarizeBy: none
+		sourceColumn: iso_day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name_short
+		dataType: string
+		lineageTag: 5c494f19-4ae5-43a8-bbde-239c37d57959
+		summarizeBy: none
+		sourceColumn: day_name_short
+		sortByColumn: iso_day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 62e2e47e-3482-4311-9bdd-af9aeccd703a
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Nguồn = PostgreSQL.Database("localhost:5432", "grab_ops"),
+				    gold_dim_date = Nguồn{[Schema="gold",Item="dim_date"]}[Data]
+				in
+				    gold_dim_date
+
+	annotation PBI_ResultType = Table
+

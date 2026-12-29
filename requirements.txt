@@ -1,0 +1,9 @@
+﻿pandas
+numpy
+pyyaml
+duckdb
+scikit-learn
+scipy
+sqlalchemy
+psycopg2-binary
+pytest

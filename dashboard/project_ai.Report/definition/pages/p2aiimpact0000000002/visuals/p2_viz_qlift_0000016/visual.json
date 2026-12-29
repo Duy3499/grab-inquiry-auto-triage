@@ -1,0 +1,197 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "p2_viz_qlift_0000016",
+  "position": {
+    "x": 460,
+    "y": 686,
+    "z": 5001,
+    "height": 378,
+    "width": 860,
+    "tabOrder": 5001
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_queue"
+                    }
+                  },
+                  "Property": "queue_name"
+                }
+              },
+              "queryRef": "dim_queue.queue_name",
+              "nativeQueryRef": "queue_name",
+              "displayName": "Queue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Holdout Tickets"
+                }
+              },
+              "queryRef": "_Measures.Holdout Tickets",
+              "nativeQueryRef": "Holdout Tickets",
+              "displayName": "Holdout"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Auto-Routing Rate %"
+                }
+              },
+              "queryRef": "_Measures.Auto-Routing Rate %",
+              "nativeQueryRef": "Auto-Routing Rate %",
+              "displayName": "Auto %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Auto-Routed Precision %"
+                }
+              },
+              "queryRef": "_Measures.Auto-Routed Precision %",
+              "nativeQueryRef": "Auto-Routed Precision %",
+              "displayName": "Precision %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Baseline Median FRT (Holdout)"
+                }
+              },
+              "queryRef": "_Measures.Baseline Median FRT (Holdout)",
+              "nativeQueryRef": "Baseline Median FRT (Holdout)",
+              "displayName": "Base FRT"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "AI Median FRT (mins)"
+                }
+              },
+              "queryRef": "_Measures.AI Median FRT (mins)",
+              "nativeQueryRef": "AI Median FRT (mins)",
+              "displayName": "AI FRT"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Baseline Avg CSAT (Holdout)"
+                }
+              },
+              "queryRef": "_Measures.Baseline Avg CSAT (Holdout)",
+              "nativeQueryRef": "Baseline Avg CSAT (Holdout)",
+              "displayName": "Base CSAT"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "AI Projected Avg CSAT"
+                }
+              },
+              "queryRef": "_Measures.AI Projected Avg CSAT",
+              "nativeQueryRef": "AI Projected Avg CSAT",
+              "displayName": "AI CSAT"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Holdout Tickets"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Queue-Level AI Lift & Projected CSAT'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

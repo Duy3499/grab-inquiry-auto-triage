@@ -1,0 +1,33 @@
+model Model
+	culture: vi-VN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-001
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["bridge_ticket_tags","ai_threshold_sensitivity","dim_date","dim_pic","dim_priority","dim_queue","fact_ai_predictions","fact_dq_audit","fact_tickets","_Measures"]
+
+annotation PBI_ProTooling = ["CalcGroup","MCP-PBIModeling","DevMode"]
+
+ref table bridge_ticket_tags
+ref table ai_threshold_sensitivity
+ref table dim_date
+ref table dim_pic
+ref table dim_priority
+ref table dim_queue
+ref table fact_ai_predictions
+ref table fact_dq_audit
+ref table fact_tickets
+ref table DateTableTemplate_46222cb5-d833-4640-a2ab-e74ecf9659a0
+ref table LocalDateTable_0a5dd737-bfd3-4961-baf8-4ce95babeca9
+ref table LocalDateTable_2141ee48-0d81-446d-a291-caa5604d756c
+ref table LocalDateTable_54dedd57-277d-4d89-b18d-04b704d1fd24
+ref table _Measures
+
+ref cultureInfo vi-VN
+

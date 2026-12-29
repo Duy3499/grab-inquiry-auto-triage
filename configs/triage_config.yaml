@@ -1,0 +1,44 @@
+# configs/triage_config.yaml
+model:
+  random_seed: 42
+  # Chia theo mốc thời gian: Train 2 tháng đầu (Sep-Oct), Test tháng 3 (Nov)
+  test_split_date: "2026-11-01"
+  confidence_threshold: 0.70
+  threshold_sweep: [0.50, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90]
+  linear_svc_c: 0.5
+  calibration_cv: 3
+
+rules:
+  # Từ khóa P0 khẩn cấp cho cả tiếng Anh (EN) và tiếng Đức (DE)
+  p0_keywords:
+    - "outage"
+    - "system down"
+    - "server down"
+    - "data breach"
+    - "security breach"
+    - "unauthorized"
+    - "fraud"
+    - "hacked"
+    - "critical failure"
+    - "ausfall"
+    - "systemausfall"
+    - "störung"
+    - "datenleck"
+    - "sicherheitslücke"
+    - "betrug"
+    - "unbefugt"
+    - "nicht erreichbar"
+
+  # Bắt buộc đẩy P0 nếu Queue dự đoán là sự cố hệ thống kèm Priority High
+  p0_critical_queues:
+    - "Service Outages and Maintenance"
+
+simulation_after_ai:
+  # Thời gian triage tự động bằng AI (0.5 - 2 phút thay vì ~40 phút thủ công)
+  auto_triage_mins_range: [0.5, 2.0]
+  # Khi AI đã tự động xử lý ~70% lượng mail, hàng chờ duyệt tay giảm áp lực (nhanh hơn 30%)
+  fallback_triage_speedup: 0.70
+  # Nhân sự duyệt tay có sẵn Top-2 gợi ý từ AI nên tỷ lệ chuyển nhầm giảm còn ~6%
+  fallback_misroute_rate: 0.06
+  # Phạt độ trễ nếu AI dự đoán sai Queue và bị chuyển lại PIC (phút)
+  ai_misroute_penalty_mins: [45.0, 150.0]

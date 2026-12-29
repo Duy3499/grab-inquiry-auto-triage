@@ -1,0 +1,63 @@
+table ai_threshold_sensitivity
+	lineageTag: 25e76d09-5039-473a-9567-f06c4f60428a
+
+	column confidence_threshold
+		dataType: double
+		lineageTag: 04457e09-7d7a-437c-aaf4-1474360f3af1
+		summarizeBy: none
+		sourceColumn: confidence_threshold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column auto_routed_tickets
+		dataType: int64
+		formatString: 0
+		lineageTag: dadd5c4d-25e1-4953-aaa2-7dc6aaad7e3d
+		summarizeBy: sum
+		sourceColumn: auto_routed_tickets
+
+		annotation SummarizationSetBy = Automatic
+
+	column auto_routing_rate_pct
+		dataType: double
+		lineageTag: 362313d7-d585-4b45-90e9-ead560344459
+		summarizeBy: sum
+		sourceColumn: auto_routing_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fallback_rate_pct
+		dataType: double
+		lineageTag: d7285e3a-b098-4ba7-b24b-ba9cd8ffdcd8
+		summarizeBy: sum
+		sourceColumn: fallback_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column auto_routed_precision_pct
+		dataType: double
+		lineageTag: a2a131aa-660f-4194-80dc-53b47aea849b
+		summarizeBy: sum
+		sourceColumn: auto_routed_precision_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ai_threshold_sensitivity = m
+		mode: import
+		source =
+				let
+				    Nguồn = PostgreSQL.Database("localhost:5432", "grab_ops"),
+				    gold_ai_threshold_sensitivity = Nguồn{[Schema="gold",Item="ai_threshold_sensitivity"]}[Data]
+				in
+				    gold_ai_threshold_sensitivity
+
+	annotation PBI_ResultType = Table
+

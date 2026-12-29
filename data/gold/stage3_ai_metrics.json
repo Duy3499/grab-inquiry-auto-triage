@@ -1,0 +1,27 @@
+{
+  "queue_overall_accuracy_pct": 53.67,
+  "queue_macro_f1_pct": 51.11,
+  "auto_routing_coverage_pct": 6.93,
+  "auto_routed_precision_pct": 98.29,
+  "priority_accuracy_pct": 59.08,
+  "p0_escalations_flagged": 1048,
+  "impact_simulation": {
+    "holdout_tickets": 9280,
+    "baseline_median_triage_mins": 50.3,
+    "ai_median_triage_mins": 33.18,
+    "baseline_median_frt_mins": 83.28,
+    "ai_median_frt_mins": 54.86,
+    "frt_reduction_pct": 34.13,
+    "baseline_frt_sla_met_pct": 64.59,
+    "ai_frt_sla_met_pct": 81.4,
+    "baseline_misroute_rate_pct": 25.91,
+    "ai_misroute_rate_pct": 5.71,
+    "baseline_avg_csat": 3.91,
+    "ai_projected_avg_csat": 4.19,
+    "p_value_frt_mannwhitney": 0.0,
+    "p_value_sla_chi2": 1.7086034740620108e-146,
+    "p_value_misroute_chi2": 8.624376377662e-311,
+    "workload_cv_manual": 0.855,
+    "workload_cv_ai_auto": 1.371
+  }
+}

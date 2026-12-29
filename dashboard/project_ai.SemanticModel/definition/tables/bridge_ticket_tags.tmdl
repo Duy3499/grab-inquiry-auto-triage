@@ -1,0 +1,39 @@
+table bridge_ticket_tags
+	lineageTag: c950b64f-bf3f-4fd2-9a88-5e2848cd18f3
+
+	column ticket_id
+		dataType: string
+		lineageTag: c245dfef-4d5c-4396-8a1a-e7c2d6dd83c4
+		summarizeBy: none
+		sourceColumn: ticket_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tag_slot
+		dataType: int64
+		formatString: 0
+		lineageTag: 3bbf569f-e158-4111-ac1c-44a0b58eff02
+		summarizeBy: none
+		sourceColumn: tag_slot
+
+		annotation SummarizationSetBy = Automatic
+
+	column tag_name
+		dataType: string
+		lineageTag: e107c395-c251-4941-b969-bd5d390511bc
+		summarizeBy: none
+		sourceColumn: tag_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bridge_ticket_tags = m
+		mode: import
+		source =
+				let
+				    Nguồn = PostgreSQL.Database("localhost:5432", "grab_ops"),
+				    gold_bridge_ticket_tags = Nguồn{[Schema="gold",Item="bridge_ticket_tags"]}[Data]
+				in
+				    gold_bridge_ticket_tags
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,116 @@
+table LocalDateTable_0a5dd737-bfd3-4961-baf8-4ce95babeca9
+	isHidden
+	showAsVariationsOnly
+	lineageTag: a6fe8879-ed20-48e1-b6cf-0864e6bd7ab7
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 1a196691-1c46-4411-877c-e656713ef84c
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Năm = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ebfa2164-c47b-4ffc-9574-f71e7e36a530
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column MonthNo = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 77febb86-9a7d-40ac-a939-926435f6cdcb
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Tháng = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: d0b73b9c-976b-4fd2-bbe7-c441b0feaad2
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column QuarterNo = INT(([MonthNo] + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 64a92d57-7a0e-42ba-be67-69a4ca50908d
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Quý = "Quý " & [QuarterNo]
+		dataType: string
+		isHidden
+		lineageTag: 4ac38b08-4a54-4caf-9cb5-f9188380b8b9
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column Ngày = DAY([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f64663e0-eadf-4781-975b-46b426289c1e
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Phân cấp ngày tháng'
+		lineageTag: f8e557a2-08e6-4999-b9f6-ef16b5386be9
+
+		level Năm
+			lineageTag: bd00748a-0de2-4663-a94c-b8c9311bc50f
+			column: Năm
+
+		level Quý
+			lineageTag: e84e6691-2978-4108-8f2f-004b404bf3e8
+			column: Quý
+
+		level Tháng
+			lineageTag: 1053e53d-eb9d-4ede-af86-e4766998d462
+			column: Tháng
+
+		level Ngày
+			lineageTag: 0a900259-446c-4109-8dd2-ea46f3ce31d7
+			column: Ngày
+
+		annotation TemplateId = DateHierarchy
+
+	partition LocalDateTable_0a5dd737-bfd3-4961-baf8-4ce95babeca9 = calculated
+		mode: import
+		source = Calendar(Date(Year(MIN('fact_tickets'[received_at])), 1, 1), Date(Year(MAX('fact_tickets'[received_at])), 12, 31))
+
+	annotation __PBI_LocalDateTable = true
+

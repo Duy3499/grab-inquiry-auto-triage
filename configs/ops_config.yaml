@@ -1,0 +1,88 @@
+# configs/ops_config.yaml
+project:
+  name: "grab-inquiry-auto-triage"
+  random_seed: 42
+
+data_paths:
+  raw_dir: "data/raw"
+  bronze_tickets: "data/bronze/bronze_tickets.csv"
+  bronze_pic_roster: "data/bronze/bronze_pic_roster.csv"
+  audit_report: "data/bronze/stage1_audit_summary.json"
+
+simulation:
+  # Khoảng thời gian 90 ngày (~220-320 email/ngày tùy kích thước file raw)
+  start_date: "2026-09-01"
+  end_date: "2026-11-30"
+  # Số lượng PIC mặc định cho mỗi Queue (phòng ban)
+  pics_per_queue: 4
+  # Tỷ lệ khách hàng phản hồi khảo sát CSAT (thực tế chỉ ~65% khách chấm điểm)
+  csat_response_rate: 0.65
+
+  # Định mức SLA mục tiêu (đơn vị: phút) theo Priority
+  sla_targets_mins:
+    critical:
+      first_response: 30
+      resolution: 240
+    high:
+      first_response: 60
+      resolution: 480
+    medium:
+      first_response: 180
+      resolution: 1440
+    low:
+      first_response: 360
+      resolution: 2880
+
+  # Baseline vận hành thủ công (Trước khi có AI Auto-Triage)
+  manual_baseline:
+    # Thời gian chờ phân loại thủ công (trung bình ~35-55 phút)
+    triage_delay_logmean: 3.6
+    triage_delay_logsigma: 0.55
+    # Hệ số nhân độ trễ vào khung giờ cao điểm & cuối tuần
+    peak_hour_multiplier: 1.45
+    weekend_multiplier: 1.65
+    # Tỷ lệ điều phối nhầm Queue/PIC ban đầu (gây chuyển lòng vòng)
+    base_misroute_rate: 0.22
+    non_en_misroute_penalty: 0.08
+    # Độ trễ cộng thêm mỗi lần chuyển nhầm PIC (phút)
+    reassignment_penalty_mins: [45, 180]
+
+  # Phân bố lưu lượng email theo 24 giờ (cao điểm 9h-11h, 13h-16h, 19h-21h)
+  hour_weights:
+    - 0.8  # 00h
+    - 0.6  # 01h
+    - 0.5  # 02h
+    - 0.5  # 03h
+    - 0.6  # 04h
+    - 1.0  # 05h
+    - 2.0  # 06h
+    - 3.5  # 07h
+    - 5.5  # 08h
+    - 7.5  # 09h
+    - 8.0  # 10h
+    - 7.0  # 11h
+    - 5.5  # 12h
+    - 6.5  # 13h
+    - 7.5  # 14h
+    - 7.0  # 15h
+    - 6.0  # 16h
+    - 5.5  # 17h
+    - 5.0  # 18h
+    - 6.0  # 19h
+    - 5.0  # 20h
+    - 3.5  # 21h
+    - 2.5  # 22h
+    - 1.5  # 23h
+
+  # Trọng số ngày trong tuần (Thứ 2 = 0 ... Chủ nhật = 6)
+  dow_weights: [1.25, 1.15, 1.10, 1.05, 1.15, 0.70, 0.60]
+
+# Cố ý chèn lỗi Data Quality có kiểm soát để kiểm chứng ở Giai đoạn 2 (SQL)
+dq_injection:
+  enabled: true
+  duplicate_rate: 0.012          # 1.2% bản ghi trùng lặp ticket_id
+  timestamp_inversion_rate: 0.008 # 0.8% lỗi first_response_at < received_at
+  missing_critical_rate: 0.010   # 1.0% thiếu queue hoặc body trống
+  dirty_format_rate: 0.010       # 1.0% sai chuẩn hoa/thường & dư khoảng trắng
+  invalid_csat_rate: 0.005       # 0.5% điểm CSAT ngoài dải 1-5 (ví dụ 0 hoặc 99)
+  auto_reply_spam_rate: 0.005    # 0.5% email rác / Out-of-Office

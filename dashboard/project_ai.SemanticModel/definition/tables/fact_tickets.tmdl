@@ -1,0 +1,280 @@
+table fact_tickets
+	lineageTag: aa65a0ea-c171-4a98-b7ea-589ebd3f24e6
+
+	column ticket_id
+		dataType: string
+		lineageTag: 1f3e32c8-0d15-4860-9dba-ad783d9d6b12
+		summarizeBy: none
+		sourceColumn: ticket_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column received_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0aa52bcd-ba93-4909-8339-b7d2afc26f8d
+		summarizeBy: none
+		sourceColumn: received_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column received_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7e7357ce-358c-455c-b5c9-29990de9c018
+		summarizeBy: none
+		sourceColumn: received_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column received_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b0a95ff-3fcd-476a-b847-b9b1ba73c968
+		summarizeBy: none
+		sourceColumn: received_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column received_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b36f6e8d-78de-4067-a5c9-29d3cc5d46d8
+		summarizeBy: none
+		sourceColumn: received_at
+
+		variation Variation
+			isDefault
+			relationship: 7978bdea-c9f5-44bf-bec5-188042978e43
+			defaultHierarchy: LocalDateTable_0a5dd737-bfd3-4961-baf8-4ce95babeca9.'Phân cấp ngày tháng'
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_response_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1c50bc2f-49ae-4aed-a9c7-60db634bf0af
+		summarizeBy: none
+		sourceColumn: first_response_at
+
+		variation Variation
+			isDefault
+			relationship: 2eb7c702-99f7-4198-a1eb-297812eb4290
+			defaultHierarchy: LocalDateTable_2141ee48-0d81-446d-a291-caa5604d756c.'Phân cấp ngày tháng'
+
+		annotation SummarizationSetBy = Automatic
+
+	column resolved_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8da795ea-b4cb-484f-8fc2-95416581b5a0
+		summarizeBy: none
+		sourceColumn: resolved_at
+
+		variation Variation
+			isDefault
+			relationship: 080a5a14-308b-4792-81eb-d702cee2d091
+			defaultHierarchy: LocalDateTable_54dedd57-277d-4d89-b18d-04b704d1fd24.'Phân cấp ngày tháng'
+
+		annotation SummarizationSetBy = Automatic
+
+	column queue_id
+		dataType: string
+		lineageTag: 218e86a8-d111-407f-a998-0b85f4bf9e3d
+		summarizeBy: none
+		sourceColumn: queue_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column initial_queue_id
+		dataType: string
+		lineageTag: 8b6ae80a-7162-460c-9a9b-30ac4668a2f2
+		summarizeBy: none
+		sourceColumn: initial_queue_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column assigned_pic_id
+		dataType: string
+		lineageTag: b6318f6e-3008-4515-b791-06b4c7e13cb0
+		summarizeBy: none
+		sourceColumn: assigned_pic_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column initial_pic_id
+		dataType: string
+		lineageTag: 199e5566-0cde-48d5-93ed-7c657e081eb3
+		summarizeBy: none
+		sourceColumn: initial_pic_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column priority_code
+		dataType: string
+		lineageTag: acf0936e-f451-436c-9e5e-5552b08b862e
+		summarizeBy: none
+		sourceColumn: priority_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column ticket_type
+		dataType: string
+		lineageTag: 7d0767af-7b16-4f85-898f-47e7477c6b66
+		summarizeBy: none
+		sourceColumn: ticket_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column language
+		dataType: string
+		lineageTag: 935d017a-516c-4d2f-b8a4-dbdfaf7170ea
+		summarizeBy: none
+		sourceColumn: language
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		dataType: string
+		lineageTag: e27f3aff-38b7-4ca8-9eeb-3b387b0101cd
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_tier
+		dataType: string
+		lineageTag: 81b80ebe-2660-49f0-82ac-bb8814d65bae
+		summarizeBy: none
+		sourceColumn: customer_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column manual_triage_mins
+		dataType: double
+		lineageTag: e7c89e11-1c27-47f1-82b9-bd0ddd19bcc0
+		summarizeBy: sum
+		sourceColumn: manual_triage_mins
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column frt_mins
+		dataType: double
+		lineageTag: 613794c0-4423-4241-b7e6-54322beadd6a
+		summarizeBy: sum
+		sourceColumn: frt_mins
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column resolution_mins
+		dataType: double
+		lineageTag: ffbcbd20-5391-4a3c-bb64-92adf1e70cde
+		summarizeBy: sum
+		sourceColumn: resolution_mins
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sla_frt_target_mins
+		dataType: double
+		lineageTag: 850932b4-7352-4d56-b55a-ea650a8fb25e
+		summarizeBy: sum
+		sourceColumn: sla_frt_target_mins
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sla_resolution_target_mins
+		dataType: double
+		lineageTag: 2a36972f-f4cd-4222-b334-ce513ce8d830
+		summarizeBy: sum
+		sourceColumn: sla_resolution_target_mins
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reassigned_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 526451ea-e9fc-4001-a352-79e4083556ab
+		summarizeBy: sum
+		sourceColumn: reassigned_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_misrouted
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 68a8cafc-e6ff-4008-9a72-e8aeddb2d613
+		summarizeBy: none
+		sourceColumn: is_misrouted
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_frt_sla_met
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5f32bbc6-a23b-4fd1-b28d-4767b621447e
+		summarizeBy: none
+		sourceColumn: is_frt_sla_met
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_resolution_sla_met
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 59084ac1-3316-4e15-843c-ac26cdd004f1
+		summarizeBy: none
+		sourceColumn: is_resolution_sla_met
+
+		annotation SummarizationSetBy = Automatic
+
+	column csat_score
+		dataType: double
+		lineageTag: 453b09a9-f680-42ae-b53c-f2371da1ba76
+		summarizeBy: sum
+		sourceColumn: csat_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column has_csat_response
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2b825aa6-49d6-495e-a9ec-ebe9932d1c07
+		summarizeBy: none
+		sourceColumn: has_csat_response
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_status
+		dataType: string
+		lineageTag: 09b438d7-c95b-4c85-ac25-b1fac5028e20
+		summarizeBy: none
+		sourceColumn: dq_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_tickets = m
+		mode: import
+		source =
+				let
+				    Nguồn = PostgreSQL.Database("localhost:5432", "grab_ops"),
+				    gold_fact_tickets = Nguồn{[Schema="gold",Item="fact_tickets"]}[Data]
+				in
+				    gold_fact_tickets
+
+	annotation PBI_NavigationStepName = Điều hướng
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,259 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "p3_viz_audit_0000014",
+  "position": {
+    "x": 820,
+    "y": 686,
+    "z": 5001,
+    "height": 378,
+    "width": 1076,
+    "tabOrder": 5001
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_dq_audit"
+                    }
+                  },
+                  "Property": "bronze_row_num"
+                }
+              },
+              "queryRef": "fact_dq_audit.bronze_row_num",
+              "nativeQueryRef": "bronze_row_num",
+              "displayName": "Row #"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_dq_audit"
+                    }
+                  },
+                  "Property": "ticket_id"
+                }
+              },
+              "queryRef": "fact_dq_audit.ticket_id",
+              "nativeQueryRef": "ticket_id",
+              "displayName": "Ticket ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_dq_audit"
+                    }
+                  },
+                  "Property": "received_date"
+                }
+              },
+              "queryRef": "fact_dq_audit.received_date",
+              "nativeQueryRef": "received_date",
+              "displayName": "Received Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_dq_audit"
+                    }
+                  },
+                  "Property": "raw_queue"
+                }
+              },
+              "queryRef": "fact_dq_audit.raw_queue",
+              "nativeQueryRef": "raw_queue",
+              "displayName": "Raw Queue"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_dq_audit"
+                    }
+                  },
+                  "Property": "dq_status"
+                }
+              },
+              "queryRef": "fact_dq_audit.dq_status",
+              "nativeQueryRef": "dq_status",
+              "displayName": "DQ Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_dq_audit"
+                    }
+                  },
+                  "Property": "dq_failure_reasons"
+                }
+              },
+              "queryRef": "fact_dq_audit.dq_failure_reasons",
+              "nativeQueryRef": "dq_failure_reasons",
+              "displayName": "Failure Reasons"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_dq_audit"
+                  }
+                },
+                "Property": "bronze_row_num"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Quarantined & Remediated Audit Log'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Row-level exception log (dq_status <> PASS)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "flt_dq_nonpass_tbl",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_dq_audit"
+              }
+            },
+            "Property": "dq_status"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "fact_dq_audit",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "dq_status"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'REMEDIATED'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'QUARANTINED'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

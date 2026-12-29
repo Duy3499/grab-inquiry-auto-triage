@@ -1,0 +1,21 @@
+{
+  "raw_source_file": "aa_dataset-tickets-multi-lang-5-2-50-version.csv",
+  "base_clean_rows": 28587,
+  "bronze_total_rows": 29072,
+  "unique_queues": 10,
+  "total_pics": 40,
+  "date_range": [
+    "2026-09-01 00:05:54",
+    "2026-11-30 23:58:06"
+  ],
+  "baseline_misroute_rate": 0.2537,
+  "baseline_median_triage_mins": 49.9,
+  "dq_injection_counts": {
+    "injected_timestamp_inversion": 228,
+    "injected_missing_critical": 285,
+    "injected_dirty_format": 285,
+    "injected_invalid_csat": 142,
+    "injected_auto_reply_spam": 142,
+    "injected_duplicates": 343
+  }
+}

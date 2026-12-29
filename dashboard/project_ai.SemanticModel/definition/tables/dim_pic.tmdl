@@ -1,0 +1,90 @@
+table dim_pic
+	lineageTag: 4f776c49-9861-488a-84e7-6dce9e73f90e
+
+	column pic_id
+		dataType: string
+		lineageTag: 90aed62e-a094-4581-ae70-be290b8bab70
+		summarizeBy: none
+		sourceColumn: pic_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column pic_name
+		dataType: string
+		lineageTag: 4ac288a1-1590-4535-a69f-58ae70e7e0f0
+		summarizeBy: none
+		sourceColumn: pic_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column queue_id
+		dataType: string
+		lineageTag: f6f0388c-ef8b-4391-aea1-eb709cfc688a
+		summarizeBy: none
+		sourceColumn: queue_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column queue_name
+		dataType: string
+		lineageTag: a299ec2e-c700-4c9f-bd79-79dd68dff0b4
+		summarizeBy: none
+		sourceColumn: queue_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column shift_group
+		dataType: string
+		lineageTag: e6e81c36-2d84-4b88-9694-ebffc055c9be
+		summarizeBy: none
+		sourceColumn: shift_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column seniority_level
+		dataType: string
+		lineageTag: 506350ac-3609-472f-8774-95fec65b6459
+		summarizeBy: none
+		sourceColumn: seniority_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column daily_capacity
+		dataType: int64
+		formatString: 0
+		lineageTag: 580b9e73-0d01-4cbd-9c70-b4d2bb3598b3
+		summarizeBy: sum
+		sourceColumn: daily_capacity
+
+		annotation SummarizationSetBy = Automatic
+
+	column handling_speed_factor
+		dataType: double
+		lineageTag: e0755f9e-e408-479f-9925-c12eb8df775b
+		summarizeBy: sum
+		sourceColumn: handling_speed_factor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 65c06000-990e-493c-b2fb-91629be8f872
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_pic = m
+		mode: import
+		source =
+				let
+				    Nguồn = PostgreSQL.Database("localhost:5432", "grab_ops"),
+				    gold_dim_pic = Nguồn{[Schema="gold",Item="dim_pic"]}[Data]
+				in
+				    gold_dim_pic
+
+	annotation PBI_ResultType = Table
+
